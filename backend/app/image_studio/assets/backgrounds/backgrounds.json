@@ -1,0 +1,76 @@
+
+{
+  "clean": [
+    {
+      "id": "clean_001",
+      "name": "Warm Ivory",
+      "file": "clean/clean_001.png",
+      "description": "Warm neutral studio background",
+      "suitable_for": [
+        "pottery",
+        "jewellery",
+        "textiles",
+        "handicrafts"
+      ]
+    },
+    {
+      "id": "clean_002",
+      "name": "Soft Grey",
+      "file": "clean/clean_002.png",
+      "description": "Cool neutral studio background",
+      "suitable_for": [
+        "jewellery",
+        "pottery",
+        "metal crafts"
+      ]
+    }
+  ],
+  "creative": [
+    {
+      "id": "creative_001",
+      "name": "Terracotta Arch",
+      "file": "creative/creative_001.png",
+      "description": "Warm earthy artistic backdrop",
+      "suitable_for": [
+        "pottery",
+        "wood crafts",
+        "handicrafts"
+      ]
+    },
+    {
+      "id": "creative_002",
+      "name": "Sage Arch",
+      "file": "creative/creative_002.png",
+      "description": "Muted natural green backdrop",
+      "suitable_for": [
+        "textiles",
+        "wood crafts",
+        "handicrafts"
+      ]
+    }
+  ],
+  "lifestyle": [
+    {
+      "id": "lifestyle_001",
+      "name": "Warm Wooden Interior",
+      "file": "lifestyle/lifestyle_001.png",
+      "description": "Warm interior with wooden surface",
+      "suitable_for": [
+        "pottery",
+        "home decor",
+        "wood crafts"
+      ]
+    },
+    {
+      "id": "lifestyle_002",
+      "name": "Natural Display",
+      "file": "lifestyle/lifestyle_002.png",
+      "description": "Natural wooden product display",
+      "suitable_for": [
+        "handicrafts",
+        "textiles",
+        "home decor"
+      ]
+    }
+  ]
+}
