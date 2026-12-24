@@ -18,7 +18,7 @@ import { useAuth } from '@/features/auth/context/AuthContext';
 import {
   getProducts,
   Product,
-} from '@/features/products/services/product-api';
+} from '@/features/products/services/product-mock';
 
 export default function DashboardScreen() {
   const router = useRouter();

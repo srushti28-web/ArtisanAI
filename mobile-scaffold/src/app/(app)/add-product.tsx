@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 
-import { createProduct } from '@/features/products/services/product-api';
+import { createProduct } from '@/features/products/services/product-mock';
 
 export default function AddProductScreen() {
   const router = useRouter();
