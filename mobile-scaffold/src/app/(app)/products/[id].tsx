@@ -1,44 +1,80 @@
-import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { getProducts, type Product } from '@/features/products/services/product-mock';
+import { useCallback, useState } from 'react';
+import { Alert, Image, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import PlaceholderScreen from '@/components/placeholder-screen';
+import { deleteProduct, getProductById, type Product } from '@/features/products/services/product-mock';
 import { colors, radii, spacing, typography } from '@/theme/app-theme';
-
-const LINKS = [
-  { label: 'Smart Pricing', href: '/pricing' },
-  { label: 'AI Content Creation', href: '/content' },
-  { label: 'Make a Catalogue', href: '/catalogue' },
-] as const;
 
 export default function ProductDetailsScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const [product, setProduct] = useState<Product>();
+  const [product, setProduct] = useState<Product | null>();
+  const width = useWindowDimensions().width - spacing.lg * 2;
 
-  useEffect(() => {
-    getProducts().then((all) => setProduct(all.find((p) => p.id === id)));
-  }, [id]);
+  useFocusEffect(useCallback(() => { getProductById(id).then(setProduct); }, [id]));
+
+  if (!product) {
+    return <PlaceholderScreen title="Product Details" back
+      note={product === null ? 'Product not found.' : 'Loading...'} />;
+  }
+
+  function confirmDelete() {
+    Alert.alert('Delete product?', 'This cannot be undone.', [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Delete', style: 'destructive',
+        onPress: async () => { await deleteProduct(id); router.back(); } },
+    ]);
+  }
+
+  const sections = [
+    ['Category', product.category || 'Uncategorized'],
+    ['Available quantity', `${product.quantity} units`],
+    ['Selling price', product.selling_price === null ? 'Not set' : `₹${product.selling_price}`],
+    ['Description', product.description || 'Not added'],
+    ['Materials used', product.materials || 'Not added'],
+  ];
+  const actions = [
+    { label: 'Edit Product', run: () => router.push({ pathname: '/products/edit/[id]', params: { id } }) },
+    { label: 'AI Content Creation', run: () => router.push('/content') },
+    { label: 'Smart Pricing', run: () => router.push('/pricing') },
+    { label: 'Make a Catalogue', run: () => router.push('/catalogue') },
+    { label: 'Delete Product', run: confirmDelete },
+  ];
 
   return (
-    <View style={styles.screen}>
+    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <Pressable onPress={() => router.back()} hitSlop={12}>
         <Text style={styles.link}>← Back</Text>
       </Pressable>
-      <Text style={typography.title}>{product?.product_name ?? 'Product not found'}</Text>
-      {product && (
-        <Text style={typography.body}>{product.category || 'Uncategorized'} · {product.quantity} units</Text>
+      <ScrollView horizontal pagingEnabled style={{ width }}>
+        {product.images.map((uri) => (
+          <Image key={uri} source={{ uri }} style={[styles.image, { width }]} />
+        ))}
+      </ScrollView>
+      {product.images.length > 1 && (
+        <Text style={typography.body}>Swipe to see {product.images.length} photos</Text>
       )}
-      {LINKS.map((item) => (
-        <Pressable key={item.href} style={styles.card} onPress={() => router.push(item.href)}>
-          <Text style={styles.link}>{item.label}</Text>
+      <Text style={typography.title}>{product.product_name}</Text>
+      {sections.map(([label, value]) => (
+        <View key={label} style={styles.card}>
+          <Text style={typography.label}>{label}</Text>
+          <Text style={typography.body}>{value}</Text>
+        </View>
+      ))}
+      {actions.map((action) => (
+        <Pressable key={action.label} style={styles.card} onPress={action.run}>
+          <Text style={[styles.link, action.run === confirmDelete && styles.danger]}>{action.label}</Text>
         </Pressable>
       ))}
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background, padding: spacing.lg, paddingTop: 55, gap: spacing.md },
+  screen: { flex: 1, backgroundColor: colors.background },
+  content: { padding: spacing.lg, paddingTop: 55, gap: spacing.md },
   link: { ...typography.heading, color: colors.primary },
-  card: { backgroundColor: colors.surface, borderRadius: radii.md, padding: spacing.md },
+  danger: { color: '#A33A2B' },
+  image: { aspectRatio: 1, borderRadius: radii.lg },
+  card: { backgroundColor: colors.surface, borderRadius: radii.md, padding: spacing.md, gap: spacing.xs },
 });
