@@ -91,7 +91,7 @@ export default function RegisterScreen() {
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
       >
-        <Text style={styles.brand}>ArtisianAI</Text>
+        <Text style={styles.brand}>ArtisanAI</Text>
 
         <Text style={styles.title}>Join our community</Text>
 

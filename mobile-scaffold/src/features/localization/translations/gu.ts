@@ -6,7 +6,7 @@ const gu = {
   password: 'પાસવર્ડ',
   signIn: 'લૉગ ઇન કરો',
   createAccount: 'ખાતું બનાવો',
-  newToArtisianAI: 'ArtisianAI પર નવા છો?',
+  newToArtisianAI: 'ArtisanAI પર નવા છો?',
   chooseLanguage: 'તમારી ભાષા પસંદ કરો',
   register: 'તમારું ખાતું બનાવો',
 };

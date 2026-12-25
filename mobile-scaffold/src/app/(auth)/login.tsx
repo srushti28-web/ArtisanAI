@@ -69,7 +69,7 @@ export default function LoginScreen() {
             <Text style={styles.logoText}>A</Text>
           </View>
 
-          <Text style={styles.brandName}>ArtisianAI</Text>
+          <Text style={styles.brandName}>ArtisanAI</Text>
 
           <Text style={styles.tagline}>
             Tradition meets technology.
