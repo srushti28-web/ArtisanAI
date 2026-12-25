@@ -6,7 +6,7 @@ const en = {
   password: 'Password',
   signIn: 'Sign in',
   createAccount: 'Create an account',
-  newToArtisianAI: 'New to ArtisianAI?',
+  newToArtisianAI: 'New to ArtisanAI?',
   chooseLanguage: 'Choose your language',
   register: 'Create your account',
 };

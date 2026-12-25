@@ -6,7 +6,7 @@ const hi = {
   password: 'पासवर्ड',
   signIn: 'लॉग इन करें',
   createAccount: 'खाता बनाएं',
-  newToArtisianAI: 'ArtisianAI पर नए हैं?',
+  newToArtisianAI: 'ArtisanAI पर नए हैं?',
   chooseLanguage: 'अपनी भाषा चुनें',
   register: 'अपना खाता बनाएं',
 };
