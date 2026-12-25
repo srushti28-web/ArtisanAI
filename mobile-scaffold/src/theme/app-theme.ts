@@ -5,7 +5,8 @@ export const colors = {
   background: '#F8F6EF',
   surface: '#FFFFFF',
   text: '#303A32',
-  muted: '#858176',
+  muted: '#66625A',
+  danger: '#A33A2B',
   border: '#EEECE4',
   onPrimary: '#FFFFFF',
 };
@@ -17,5 +18,5 @@ export const typography = {
   title: { fontFamily, fontSize: 27, fontWeight: '700' as const, color: colors.text },
   heading: { fontFamily, fontSize: 17, fontWeight: '700' as const, color: colors.text },
   body: { fontFamily, fontSize: 14, color: colors.muted },
-  label: { fontFamily, fontSize: 12, fontWeight: '600' as const },
+  label: { fontFamily, fontSize: 13, fontWeight: '600' as const },
 };

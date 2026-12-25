@@ -72,7 +72,7 @@ export default function ProductDetailsScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  content: { padding: spacing.lg, paddingTop: 55, gap: spacing.md },
+  content: { padding: spacing.lg, paddingTop: 16, gap: spacing.md },
   link: { ...typography.heading, color: colors.primary },
   danger: { color: '#A33A2B' },
   image: { aspectRatio: 1, borderRadius: radii.lg },

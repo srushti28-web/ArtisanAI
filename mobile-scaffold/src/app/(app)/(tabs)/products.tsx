@@ -62,7 +62,7 @@ export default function ProductsScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background, paddingTop: 55 },
+  screen: { flex: 1, backgroundColor: colors.background, paddingTop: 16 },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: spacing.lg },
   add: { backgroundColor: colors.primary, borderRadius: radii.sm, padding: spacing.sm },
   addText: { ...typography.label, color: colors.onPrimary },

@@ -39,7 +39,7 @@ export default function PricingHistoryScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  content: { padding: spacing.lg, paddingTop: 55, gap: spacing.lg },
+  content: { padding: spacing.lg, paddingTop: 16, gap: spacing.lg },
   link: { ...typography.heading, color: colors.primary },
   entry: { gap: spacing.sm },
 });

@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 import { ActivityIndicator, BackHandler, FlatList, KeyboardAvoidingView, Pressable, ScrollView,
   StyleSheet, Text, TextInput, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import ChipGroup from '@/features/content/chip-group';
 import { LANGUAGES, type Language } from '@/features/content/content-mock';
 import { SUGGESTIONS, addMessage, createConversation, getConversations, getReply,
@@ -23,6 +24,7 @@ export default function MitraScreen() {
   const [draft, setDraft] = useState('');
   const [busyId, setBusyId] = useState<string | null>(null);
   const [showHistory, setShowHistory] = useState(false);
+  const { top } = useSafeAreaInsets();
   const list = useRef<FlatList<Message>>(null);
   const text = TEXT[language];
   const last = chat.messages.at(-1);
@@ -62,7 +64,7 @@ export default function MitraScreen() {
 
   const link = (label: string, onPress: () => void) => (
     <Pressable onPress={onPress} hitSlop={12}>
-      <Text style={styles.link}>{label}</Text>
+      <Text style={styles.link} numberOfLines={1}>{label}</Text>
     </Pressable>
   );
 
@@ -85,10 +87,10 @@ export default function MitraScreen() {
   }
 
   return (
-    <KeyboardAvoidingView style={styles.screen} behavior="padding">
+    <KeyboardAvoidingView style={styles.screen} behavior="padding" keyboardVerticalOffset={top}>
       <View style={styles.header}>
         <View style={styles.row}>
-          <Text style={typography.title}>MitraAI</Text>
+          <Text style={typography.title} numberOfLines={1}>MitraAI</Text>
           {link(text.newChat, () => { setChat(createConversation()); setDraft(''); })}
           {link(text.history, () => setShowHistory(true))}
         </View>
@@ -148,8 +150,8 @@ export default function MitraScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  page: { padding: spacing.lg, paddingTop: 55, gap: spacing.md },
-  header: { paddingHorizontal: spacing.lg, paddingTop: 55, gap: spacing.sm },
+  page: { padding: spacing.lg, paddingTop: spacing.md, gap: spacing.md },
+  header: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, gap: spacing.sm },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap' },
   link: { ...typography.heading, color: colors.primary },
   card: { backgroundColor: colors.surface, borderRadius: radii.md, padding: spacing.md },
@@ -161,7 +163,7 @@ const styles = StyleSheet.create({
   message: { ...typography.body, color: colors.text },
   userText: { color: colors.onPrimary },
   status: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingTop: spacing.sm },
-  error: { ...typography.body, color: '#A33A2B' },
+  error: { ...typography.body, color: colors.danger },
   composer: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm, padding: spacing.md },
   input: { flex: 1, maxHeight: 110, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border,
     borderRadius: radii.md, padding: spacing.md, color: colors.text },

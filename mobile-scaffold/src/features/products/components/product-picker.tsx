@@ -42,7 +42,7 @@ export default function ProductPicker({ title, hint, selectedIds, onPress, child
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  content: { padding: spacing.lg, paddingTop: 55, gap: spacing.md },
+  content: { padding: spacing.lg, paddingTop: 16, gap: spacing.md },
   back: { ...typography.heading, color: colors.primary },
   card: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border,
     borderRadius: radii.md, padding: spacing.md },

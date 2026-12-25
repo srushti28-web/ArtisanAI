@@ -18,7 +18,7 @@ export default function PlaceholderScreen(props: { title: string; note: string; 
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background, padding: spacing.lg, paddingTop: 55 },
+  screen: { flex: 1, backgroundColor: colors.background, padding: spacing.lg, paddingTop: 16 },
   back: { ...typography.heading, color: colors.primary, marginBottom: spacing.lg },
   note: { marginTop: spacing.sm },
 });

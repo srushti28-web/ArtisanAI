@@ -182,7 +182,7 @@ export default function ContentScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  content: { padding: spacing.lg, paddingTop: 55, paddingBottom: spacing.xl, gap: spacing.md },
+  content: { padding: spacing.lg, paddingTop: 16, paddingBottom: spacing.xl, gap: spacing.md },
   link: { ...typography.heading, color: colors.primary },
   notice: { borderLeftWidth: 4, borderColor: colors.primary, backgroundColor: colors.surface, padding: spacing.md },
   card: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border,

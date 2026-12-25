@@ -55,7 +55,7 @@ export default function CataloguePreviewScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  content: { padding: spacing.lg, paddingTop: 55, paddingBottom: spacing.xl, gap: spacing.md },
+  content: { padding: spacing.lg, paddingTop: 16, paddingBottom: spacing.xl, gap: spacing.md },
   link: { ...typography.heading, color: colors.primary },
   button: { backgroundColor: colors.primary, borderRadius: radii.md, padding: spacing.md, alignItems: 'center' },
   buttonText: { ...typography.heading, color: colors.onPrimary },

@@ -47,7 +47,7 @@ export default function TakePhotoScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  content: { padding: spacing.lg, paddingTop: 55, gap: spacing.md },
+  content: { padding: spacing.lg, paddingTop: 16, gap: spacing.md },
   link: { ...typography.heading, color: colors.primary },
   preview: { width: '100%', aspectRatio: 1, borderRadius: radii.lg, backgroundColor: colors.surface },
   button: { backgroundColor: colors.primary, borderRadius: radii.md, padding: spacing.md, alignItems: 'center' },
