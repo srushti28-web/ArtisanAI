@@ -1,6 +1,18 @@
-// Fixed sample prices. No calculation (that is M5).
-const prices: Record<string, number> = { '1': 450, '2': 1200, '3': 300 };
+// Mock history: in memory, resets on reload.
+import type { PricingInput, PricingResult } from './calculate';
 
-export function getSamplePrice(productId: string): number | null {
-  return prices[productId] ?? null;
+export type PricingRecord = {
+  id: string; productId: string; productName: string; savedAt: number;
+  input: PricingInput; result: PricingResult;
+};
+
+let history: PricingRecord[] = [];
+
+export async function savePricing(record: Omit<PricingRecord, 'id' | 'savedAt'>): Promise<void> {
+  const savedAt = Date.now();
+  history = [{ ...record, id: `${savedAt}-${history.length}`, savedAt }, ...history];
+}
+
+export async function getPricingHistory(): Promise<PricingRecord[]> {
+  return [...history];
 }

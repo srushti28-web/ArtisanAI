@@ -36,7 +36,7 @@ export default function ProductDetailsScreen() {
   const actions = [
     { label: 'Edit Product', run: () => router.push({ pathname: '/products/edit/[id]', params: { id } }) },
     { label: 'AI Content Creation', run: () => router.push({ pathname: '/content', params: { productId: id } }) },
-    { label: 'Smart Pricing', run: () => router.push('/pricing') },
+    { label: 'Smart Pricing', run: () => router.push({ pathname: '/pricing', params: { productId: id } }) },
     { label: 'Make a Catalogue', run: () => router.push('/catalogue') },
     { label: 'Delete Product', run: confirmDelete },
   ];
