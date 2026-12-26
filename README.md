@@ -18,7 +18,7 @@
 
 | Home Dashboard | Products & Inventory | AI Image Studio | MitraAI Assistant |
 | :---: | :---: | :---: | :---: |
-| ![ArtisanAI Home Dashboard](./docs/screenshots/Screenshot_20261225_203227_Expo%20Go.jpg) | ![ArtisanAI Products Grid](./docs/screenshots/Screenshot_20261225_205127_Expo%20Go.jpg) | ![ArtisanAI Image Studio](./docs/screenshots/Screenshot_20261225_205103_Expo%20Go.jpg) | ![MitraAI Chat](./docs/screenshots/Screenshot_20261225_205407_Expo%20Go.jpg) |
+| ![ArtisanAI Home Dashboard](./docs/screenshots/dashboard.png) | ![ArtisanAI Products Grid](./docs/screenshots/products.png) | ![ArtisanAI Image Studio](./docs/screenshots/image-studio.png) | ![MitraAI Chat](./docs/screenshots/mitra-AI.png) |
 
 ---
 
