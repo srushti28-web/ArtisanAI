@@ -79,7 +79,3 @@ Supabase (PostgreSQL + Auth + Object Storage)
 - **Voice-to-Voice Multi-Agent System:** Hands-free multilingual voice workflows for zero-friction listing and management.
 - **Government Portal Onboarding & Tutorials:** Step-by-step guides and tutorial videos to help artisans register and list their products on online government marketplaces and portals (such as GeM).
 - **Planned Ecosystem Expansions:** Live AR-style framing guides, offline-first draft saving/sync for low-connectivity craft clusters, broader regional Indian languages, shareable artisan storefronts, and ONDC-compatible catalog export.
-
----
-
-*Built by **Team GritQuad** (Leader: Dhyanvi Bipin Kumar Makwana) · Hack-A-Throne · The Maharaja Sayajirao University of Baroda, CSE Department (`github.com/srushti28-web/ArtisanAl`).*
