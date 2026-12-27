@@ -51,7 +51,7 @@ FastAPI Backend (Python 3.12)
   │
   ▼
 Supabase (PostgreSQL + Auth + Object Storage)
-  Migrations: b6fccefcc747 → 0064ba1b4193
+
 ```
 
 - **Craft-first guardrails:** Pillow preserves motifs, dimensions, and transparency; AI copy/pricing stays editable so artisans keep control.
